@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;  --color-ink: #10281c;
+  --color-flip: #502380;
+  --color-play: #6B0FD9;
+  --color-mint: #C3B1E1;
+  --color-mist: #2B2B2B;
+  --color-navbar: #C3B1E1;
+  --color-footer: #22005E;
+}
+
+.page-bg {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
+    url('./img/hero-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}

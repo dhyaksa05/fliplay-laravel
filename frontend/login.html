@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masuk - FlipPlay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link href="./output.css" rel="stylesheet" />
+</head>
+<body class="page-bg bg-mist font-sans text-ink antialiased">
+
+  <div id="site-header"></div>
+
+  <main class="mx-auto max-w-md px-6 py-16">
+    <h1 class="text-3xl font-extrabold text-white">Masuk ke Flip<span class="text-play">Play</span></h1>
+    <p class="mt-2 text-white/75">Login untuk mengakses akunmu.</p>
+
+    <form id="login-form" novalidate class="mt-8 space-y-5 rounded-2xl bg-white p-6 shadow sm:p-8">
+      <p id="form-error" class="hidden rounded-lg bg-red-50 p-3 text-sm text-red-600"></p>
+
+      <div>
+        <label for="email" class="mb-1 block text-sm font-bold">Email</label>
+        <input id="email" name="email" type="email" placeholder="nama@email.com" autocomplete="email"
+          class="w-full rounded-lg border border-ink/20 bg-white p-3 focus:border-flip focus:outline-2 focus:outline-flip" />
+        <p id="error-email" class="mt-1 text-sm text-red-500"></p>
+      </div>
+
+      <div>
+        <label for="password" class="mb-1 block text-sm font-bold">Password</label>
+        <input id="password" name="password" type="password" placeholder="Password" autocomplete="current-password"
+          class="w-full rounded-lg border border-ink/20 bg-white p-3 focus:border-flip focus:outline-2 focus:outline-flip" />
+        <p id="error-password" class="mt-1 text-sm text-red-500"></p>
+      </div>
+
+      <button type="submit"
+        class="w-full rounded-full bg-flip px-6 py-3 font-bold text-white hover:bg-play disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint">
+        Masuk
+      </button>
+
+      <p class="text-center text-sm text-ink/70">
+        Belum punya akun?
+        <a href="./register.html" class="font-bold text-flip hover:text-play">Daftar</a>
+      </p>
+    </form>
+  </main>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/nav.js"></script>
+  <script>
+    const form = document.getElementById('login-form');
+    const formError = document.getElementById('form-error');
+
+
+    async function login(email, password) {
+      const response = await fetch(`${API_BASE_URL}/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ email, password }),
+      });
+
+      const result = await response.json().catch(() => null);
+
+      if (!response.ok) {
+        const error = new Error(result?.message || 'Login gagal');
+        error.status = response.status;
+        error.body = result;
+        throw error;
+      }
+
+      return result; // { message, user, token }
+    }
+
+    function clearErrors() {
+      formError.classList.add('hidden');
+      formError.textContent = '';
+      form.querySelectorAll('[id^="error-"]').forEach((el) => (el.textContent = ''));
+    }
+
+    function showFieldErrors(errors) {
+      Object.entries(errors).forEach(([field, messages]) => {
+        const el = document.getElementById(`error-${field}`);
+        if (el) el.textContent = messages[0];
+      });
+    }
+
+    function showFormError(message) {
+      formError.textContent = message;
+      formError.classList.remove('hidden');
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      const submitBtn = form.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Memproses...';
+      clearErrors();
+
+      try {
+        const result = await login(form.email.value.trim(), form.password.value);
+        saveSession(result.token, result.user);
+        window.location.href = './index.html';
+      } catch (error) {
+        if (error.status === 422) {
+          showFieldErrors(error.body.errors);
+        } else if (error.status === 401) {
+          showFormError('Email atau password salah.');
+        } else if (error instanceof TypeError) {
+          showFormError('Tidak bisa terhubung ke server. Pastikan backend sedang berjalan.');
+        } else {
+          showFormError(error.message);
+        }
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Masuk';
+      }
+    });
+  </script>
+</body>
+</html>

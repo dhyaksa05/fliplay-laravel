@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlipPlay - Nonton anime, baca manga, satu aplikasi</title>
+  <meta name="description" content="FlipPlay menggabungkan streaming anime dan drama dengan bacaan manga dan light novel dalam satu aplikasi web." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <link href="./output.css" rel="stylesheet" />
+</head>
+
+<body class="bg-mist font-sans text-ink antialiased">
+
+<div id="site-header"></div>
+
+  <main>
+    <section id="beranda" aria-labelledby="judul-hero"
+      class="relative bg-cover bg-center text-white"
+      style="background-image: url('./img/hero-bg.jpeg');">
+      <div class="absolute inset-0 bg-black/50"></div>
+
+      <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-6 pb-20 pt-28 md:grid-cols-2 md:py-24">
+        <div>
+          <h1 id="judul-hero" class="text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
+            Platform Hiburan
+            Digital Modern
+          </h1>
+          <p class="mt-6 max-w-md text-lg leading-relaxed text-white/75">
+            FlipPlay merupakan platform streaming anime dan manga serta menyediakan fitur untuk membaca manga dan light novel.
+
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#kontak" class="rounded-full bg-play px-6 py-3 font-bold hover:bg-flip focus-visible:outline-2 focus-visible:outline-mint">
+              Daftar akses awal
+            </a>
+            <a href="#konten" class="rounded-full border border-white/30 px-6 py-3 font-bold hover:border-mint hover:text-mint focus-visible:outline-2 focus-visible:outline-mint">
+              Lihat isi FlipPlay
+            </a>
+          </div>
+        </div>
+
+        <img src="./img/hero-book.jpg" alt="As I've Written, ilustrasi konten FlipPlay"
+  class="mx-auto w-full max-w-sm mix-blend-screen" />
+      </div>
+    </section>
+
+    <section id="konten" aria-labelledby="judul-konten" class="mx-auto max-w-6xl px-6 py-16 md:py-24">
+      <div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+  <article class="group flex flex-col overflow-hidden rounded-2xl bg-white shadow transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl">
+<img src="./img/anime.jpg" alt="Ilustrasi poster untuk kategori anime" loading="lazy"
+  class="h-72 w-full object-cover bg-ink transition-transform duration-500 ease-out group-hover:scale-105" />
+    <div class="flex flex-1 flex-col p-6">
+      <h3 class="text-xl font-bold">Anime</h3>
+      <p class="mt-2 leading-relaxed text-ink/70">Tonton ribuan serial anime favoritmu, dari yang klasik legendaris hingga rilis terbaru, pastinya lengkap dengan subtitle Indonesia!</p>
+      <a href="./anime.html"
+        class="mt-4 inline-block self-start rounded-full bg-flip px-5 py-2 text-sm font-bold text-white hover:bg-play focus-visible:outline-2 focus-visible:outline-mint">
+        Jelajahi Anime
+      </a>
+    </div>
+  </article>
+
+  <article class="group flex flex-col overflow-hidden rounded-2xl bg-white shadow transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl">
+    <img src="./img/drama.jpg" alt="Ilustrasi suasana sinematik untuk kategori drama" loading="lazy"
+  class="h-72 w-full object-cover bg-ink transition-transform duration-500 ease-out group-hover:scale-105" />
+    <div class="flex flex-1 flex-col p-6">
+      <h3 class="text-xl font-bold">Drama</h3>
+      <p class="mt-2 leading-relaxed text-ink/70">Bikin baper sampai deg-degan! Jelajahi serunya berbagai pilihan drama Asia, mulai dari kisah romantis hingga thriller yang menegangkan.</p>
+      <a href="./drama.html"
+        class="mt-4 inline-block self-start rounded-full bg-flip px-5 py-2 text-sm font-bold text-white hover:bg-play focus-visible:outline-2 focus-visible:outline-mint">
+        Jelajahi Drama
+      </a>
+    </div>
+  </article>
+
+  <article class="group flex flex-col overflow-hidden rounded-2xl bg-white shadow transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl">
+   <img src="./img/manga.jpg" alt="Ilustrasi halaman komik untuk kategori manga" loading="lazy"
+  class="h-72 w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" />
+    <div class="flex flex-1 flex-col p-6">
+      <h3 class="text-xl font-bold">Manga</h3>
+      <p class="mt-2 leading-relaxed text-ink/70">Nikmati serunya maraton baca manga favoritmu per chapter. Tampilannya sudah disesuaikan agar pas dan nyaman, baik di layar HP maupun laptop.</p>
+      <a href="./manga.html"
+        class="mt-4 inline-block self-start rounded-full bg-flip px-5 py-2 text-sm font-bold text-white hover:bg-play focus-visible:outline-2 focus-visible:outline-mint">
+        Jelajahi Manga
+      </a>
+    </div>
+  </article>
+
+  <article class="group flex flex-col overflow-hidden rounded-2xl bg-white shadow transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl">
+    <img src="./img/light-novel.jpg" alt="Ilustrasi buku dan lampu baca untuk kategori light novel" loading="lazy"
+  class="h-72 w-full object-cover bg-ink transition-transform duration-500 ease-out group-hover:scale-105" />
+    <div class="flex flex-1 flex-col p-6">
+      <h3 class="text-xl font-bold">Light Novel</h3>
+      <p class="mt-2 leading-relaxed text-ink/70">Menyelam ke dalam imajinasi lewat cerita versi tulisan. Dilengkapi mode baca khusus yang ramah di mata untuk menemanimu membaca di malam hari.</p>
+      <a href="./light-novel.html"
+        class="mt-4 inline-block self-start rounded-full bg-flip px-5 py-2 text-sm font-bold text-white hover:bg-play focus-visible:outline-2 focus-visible:outline-mint">
+        Jelajahi Light Novel
+      </a>
+    </div>
+  </article>
+</div>
+    </section>
+
+      <section id="kontak" aria-labelledby="judul-kontak" class="bg-white px-6 py-16 md:py-24">
+      <div class="mx-auto max-w-xl">
+        <h2 id="judul-kontak" class="text-center text-3xl font-extrabold sm:text-4xl">Forum Diskusi FlipPlay</h2>
+        <p class="mt-4 text-center leading-relaxed text-ink/70">
+          Bergabunglah dengan FlipPlay dan bantu kami mengembangkan platform ini.
+        </p>
+
+        <form id="contact-form" action="#" method="post" novalidate class="mt-10 space-y-5 rounded-2xl bg-mist p-6 shadow sm:p-8">
+  <div>
+    <label for="nama" class="mb-1 block text-sm font-bold">Nama</label>
+    <input id="nama" name="nama" type="text" placeholder="Nama"
+      class="w-full rounded-lg border border-ink/20 bg-white p-3 focus:border-flip focus:outline-2 focus:outline-flip" />
+    <p id="error-nama" class="mt-1 hidden text-sm text-red-500"></p>
+  </div>
+  <div>
+    <label for="email" class="mb-1 block text-sm font-bold">Email</label>
+    <input id="email" name="email" type="email" placeholder="@email.com"
+      class="w-full rounded-lg border border-ink/20 bg-white p-3 focus:border-flip focus:outline-2 focus:outline-flip" />
+    <p id="error-email" class="mt-1 hidden text-sm text-red-500"></p>
+  </div>
+  <div>
+    <label for="pesan" class="mb-1 block text-sm font-bold">Pesan</label>
+    <textarea id="pesan" name="pesan" rows="4" placeholder="Fitur apa yang kamu ingin ada di FlipPlay?"
+      class="w-full rounded-lg border border-ink/20 bg-white p-3 focus:border-flip focus:outline-2 focus:outline-flip"></textarea>
+    <p id="error-pesan" class="mt-1 hidden text-sm text-red-500"></p>
+  </div>
+  <button type="submit"
+    class="w-full rounded-full bg-flip px-6 py-3 font-bold text-white hover:bg-play focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint">
+    Kirim pesan
+  </button>
+</form>
+      </div>
+    </section>
+  </main>
+
+<footer class="bg-footer px-6 py-8 text-center text-sm text-white/70">
+    <p class="font-bold text-white">Flip<span class="text-play">Play</span></p>
+    <p class="mt-2">Praktikum Pemrograman Web 1</p>
+  </footer>
+
+<script src="./js/api.js"></script>
+<script src="./js/auth.js"></script>
+<script src="./js/nav.js"></script>
+
+<script>
+  const menuToggle = document.getElementById('menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('icon-open');
+  const iconClose = document.getElementById('icon-close');
+
+  menuToggle.addEventListener('click', () => {
+    const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+    menuToggle.setAttribute('aria-expanded', String(!isExpanded));
+    mobileMenu.classList.toggle('hidden');
+    iconOpen.classList.toggle('hidden');
+    iconClose.classList.toggle('hidden');
+  });
+
+  mobileMenu.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+      iconOpen.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  const contactForm = document.getElementById('contact-form');
+
+  contactForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    let isValid = true;
+
+    const nama = document.getElementById('nama');
+    const email = document.getElementById('email');
+    const pesan = document.getElementById('pesan');
+    const errorNama = document.getElementById('error-nama');
+    const errorEmail = document.getElementById('error-email');
+    const errorPesan = document.getElementById('error-pesan');
+
+    [errorNama, errorEmail, errorPesan].forEach((el) => el.classList.add('hidden'));
+    [nama, email, pesan].forEach((el) => el.classList.remove('border-red-500'));
+
+    if (nama.value.trim() === '') {
+      errorNama.textContent = 'Nama wajib diisi.';
+      errorNama.classList.remove('hidden');
+      nama.classList.add('border-red-500');
+      isValid = false;
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (email.value.trim() === '') {
+      errorEmail.textContent = 'Email wajib diisi.';
+      errorEmail.classList.remove('hidden');
+      email.classList.add('border-red-500');
+      isValid = false;
+    } else if (!emailPattern.test(email.value.trim())) {
+      errorEmail.textContent = 'Format email tidak valid.';
+      errorEmail.classList.remove('hidden');
+      email.classList.add('border-red-500');
+      isValid = false;
+    }
+
+    if (pesan.value.trim() === '') {
+      errorPesan.textContent = 'Pesan wajib diisi.';
+      errorPesan.classList.remove('hidden');
+      pesan.classList.add('border-red-500');
+      isValid = false;
+    }
+
+    if (isValid) {
+      alert('Pesan berhasil dikirim! (demo, belum terhubung ke server)');
+      contactForm.reset();
+    }
+  });
+</script>
+
+</body>
+</html>

@@ -12,8 +12,7 @@ class Media extends Model
 
     protected $table = 'media';
 
-    protected $fillable = ['title', 'type', 'genre', 'description'];
-
+    protected $fillable = ['title', 'type', 'genre', 'description', 'thumbnail'];
     public function users(): BelongsToMany
     {
         return $this->belongsToMany(User::class)->withTimestamps();

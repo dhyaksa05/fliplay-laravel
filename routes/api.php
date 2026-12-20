@@ -1,16 +1,32 @@
 <?php
 
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\UserController;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:sanctum');
+Route::prefix('auth')->group(function () {
+    Route::post('register', [AuthController::class, 'register']);
+    Route::post('login', [AuthController::class, 'login']);
+});
 
-Route::apiResource('media', MediaController::class)->parameters(['media' => 'media']);
+Route::apiResource('media', MediaController::class)
+    ->only(['index', 'show'])
+    ->parameters(['media' => 'media']);
 
-Route::get('/users/{user}/collection', [UserController::class, 'collection']);
-Route::post('/users/{user}/collection', [UserController::class, 'addToCollection']);
-Route::delete('/users/{user}/collection/{media}', [UserController::class, 'removeFromCollection']);
+Route::middleware('auth:api')->group(function () {
+    Route::prefix('auth')->group(function () {
+        Route::get('me', [AuthController::class, 'me']);
+        Route::post('logout', [AuthController::class, 'logout']);
+    });
+
+    Route::get('/users/{user}/collection', [UserController::class, 'collection']);
+    Route::post('/users/{user}/collection', [UserController::class, 'addToCollection']);
+    Route::delete('/users/{user}/collection/{media}', [UserController::class, 'removeFromCollection']);
+
+    Route::prefix('creator')->middleware('role:creator')->group(function () {
+        Route::apiResource('media', MediaController::class)
+            ->parameters(['media' => 'media'])
+            ->names('creator.media');
+    });
+});

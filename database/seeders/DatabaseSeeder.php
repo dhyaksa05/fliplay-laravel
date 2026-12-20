@@ -16,6 +16,8 @@ class DatabaseSeeder extends Seeder
         ]);
         User::factory(2)->create();
 
-        Media::factory(10)->create();
+        $this->call(MediaSeeder::class);
+
+        $this->call(CreatorSeeder::class);
     }
 }

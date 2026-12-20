@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Light Novel - FlipPlay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link href="./output.css" rel="stylesheet" />
+</head>
+<body class="page-bg bg-mist font-sans text-ink antialiased"
+  data-type="light novel" data-label="light novel" data-placeholder="./img/light-novel.jpg">
+
+  <div id="site-header"></div>
+
+  <main class="mx-auto max-w-5xl px-6 py-16">
+    <h1 class="text-4xl font-extrabold leading-tight text-white sm:text-5xl">
+      Flip<span class="text-play">Play</span>
+    </h1>
+    <p id="page-subtitle" class="mt-2 leading-relaxed text-white/75"></p>
+
+    <div class="mt-8">
+      <label id="search-label" for="search-input" class="sr-only"></label>
+      <input id="search-input" type="text" autocomplete="off"
+        class="w-full rounded-full border border-white/30 bg-white/10 px-5 py-3 text-white placeholder:text-white/50 focus:border-mint focus:outline-2 focus:outline-mint" />
+    </div>
+
+    <p id="result-count" class="mt-6 text-sm text-white/60"></p>
+
+    <div id="status" class="mt-8 text-center text-white/75">Memuat data...</div>
+
+    <div id="card-container" class="mt-4 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4"></div>
+
+    <div id="pagination" class="mt-8 flex items-center justify-center gap-4"></div>
+  </main>
+
+  <footer class="bg-footer px-6 py-8 text-center text-sm text-white/70">
+    <p class="mt-2">Praktikum Pemrograman Web - Modul 6</p>
+  </footer>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/nav.js"></script>
+  <script src="./js/catalog.js"></script>
+</body>
+</html>
