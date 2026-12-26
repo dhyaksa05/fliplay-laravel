@@ -8,9 +8,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <link href="./output.css" rel="stylesheet" />
 </head>
-<body class="page-bg bg-mist font-sans text-ink antialiased">
+<body class="bg-mist font-sans text-ink antialiased">
 
-  <div id="site-header"></div>
+  <header class="bg-navbar px-6 py-4 text-white shadow-lg">
+    <nav class="mx-auto flex max-w-5xl items-center justify-between" aria-label="Navigasi utama">
+      <a href="./index.html" class="text-xl font-extrabold tracking-tight">
+        Flip<span class="text-play">Play</span>
+      </a>
+      <a href="./index.html" class="text-sm font-medium hover:text-play">&larr; Kembali ke Beranda</a>
+    </nav>
+  </header>
 
   <main class="mx-auto max-w-md px-6 py-16">
     <h1 class="text-3xl font-extrabold text-white">Daftar ke Flip<span class="text-play">Play</span></h1>
@@ -53,13 +60,14 @@
     </form>
   </main>
 
-  <script src="./js/api.js"></script>
+    <script src="./js/api.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/nav.js"></script>
   <script>
     const form = document.getElementById('register-form');
     const formError = document.getElementById('form-error');
     const formSuccess = document.getElementById('form-success');
 
-    // Sama seperti login: pakai fetch biasa karena belum ada token
     async function register(name, email, password) {
       const response = await fetch(`${API_BASE_URL}/auth/register`, {
         method: 'POST',
@@ -130,7 +138,6 @@
           formError.classList.remove('hidden');
         }
       } finally {
-        // Kalau sukses, tombol tetap nonaktif sampai redirect biar tidak double-submit
         if (!success) {
           submitBtn.disabled = false;
           submitBtn.textContent = 'Daftar';

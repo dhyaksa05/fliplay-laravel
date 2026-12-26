@@ -5,7 +5,7 @@ Proyek praktikum Pemrograman Web (UMM) yang terdiri dari **backend REST API (Lar
 
 ## Teknologi
 
-- Backend: Laravel 12, PHP 8.2+, MySQL
+- Backend: Laravel 13, PHP 8.3+, MySQL
 - Autentikasi: JWT (`php-open-source-saver/jwt-auth`)
 - Frontend: HTML, JavaScript murni (fetch), Tailwind CSS v4
 - Pengujian API: Postman
@@ -17,6 +17,32 @@ Proyek praktikum Pemrograman Web (UMM) yang terdiri dari **backend REST API (Lar
 - Katalog konten (anime, drama, manga, light novel) dengan pencarian judul dan pagination
 - Creator Studio: tambah, ubah, hapus konten, lengkap dengan upload cover
 - Route guard di frontend dan middleware role di backend
+
+## Cara Penggunaan Fitur
+
+**Register dan Login**
+
+1. Buka `register.html`, isi nama, email, dan password, lalu klik Daftar.
+2. Setelah berhasil, kamu diarahkan ke `login.html`. Masukkan email dan password.
+3. Setelah login, navbar menampilkan nama pengguna dan tombol **Keluar**.
+
+**Logout**
+
+Klik **Keluar** di navbar. Token dihapus di browser dan dibatalkan di server.
+
+**Katalog Konten**
+
+1. Buka menu **Konten**, lalu pilih kategori: Anime, Drama, Manga, atau Light Novel.
+2. Ketik judul di kolom pencarian untuk memfilter konten.
+3. Gunakan tombol halaman di bagian bawah untuk berpindah halaman.
+
+**Creator Studio (khusus role creator)**
+
+1. Login dengan akun creator. Menu **Creator Studio** muncul di navbar.
+2. **Tambah**: isi form konten (judul, jenis, genre, deskripsi, dan cover/thumbnail), lalu klik **Simpan**.
+3. **Ubah**: klik tombol ubah pada konten, edit datanya di form, lalu klik **Simpan** (tombol **Batal** untuk membatalkan).
+4. **Hapus**: klik tombol hapus dan konfirmasi.
+5. User biasa atau pengunjung yang membuka halaman ini otomatis dialihkan ke halaman login.
 
 ## Struktur Folder
 
@@ -58,6 +84,8 @@ php artisan serve
 ```
 
 Backend berjalan di `http://127.0.0.1:8000`.
+
+> Data sensitif (kredensial database dan `JWT_SECRET`) hanya disimpan di file `.env`, yang tidak ikut di-commit.
 
 ## Menjalankan Frontend
 
@@ -126,3 +154,13 @@ Field `thumbnail`: gambar `jpg`, `jpeg`, `png`, atau `webp`, maksimal 10 MB. Res
 ## Pengujian dengan Postman
 
 Import file `docs/FlipPlay-API.postman_collection.json`. Jalankan **Login Creator** atau **Login User** terlebih dahulu; token tersimpan otomatis ke variabel collection `token`.
+
+## Pengembangan UAP (Development Challenge)
+
+### Fitur Baru
+
+_(diisi setelah UAP)_
+
+### Belum Selesai / Kendala
+
+_(diisi setelah UAP, tulis "tidak ada" jika semua selesai)_
