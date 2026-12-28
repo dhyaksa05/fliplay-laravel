@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\RatingController;
 
 Route::prefix('auth')->group(function () {
     Route::post('register', [AuthController::class, 'register']);
@@ -29,4 +30,9 @@ Route::middleware('auth:api')->group(function () {
             ->parameters(['media' => 'media'])
             ->names('creator.media');
     });
+    Route::get('/ratings', [RatingController::class, 'index']);
+Route::post('/media/{media}/rating', [RatingController::class, 'store']);
+Route::put('/media/{media}/rating', [RatingController::class, 'update']);
+Route::delete('/media/{media}/rating', [RatingController::class, 'destroy']);
 });
+

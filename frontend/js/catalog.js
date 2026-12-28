@@ -65,6 +65,21 @@
       body.append(desc);
     }
 
+    // Rating: form untuk user yang login, ajakan login untuk pengunjung
+    const ratingArea = document.createElement('div');
+    ratingArea.className = 'mt-auto pt-3';
+
+    if (isLoggedIn()) {
+      ratingArea.append(createRatingForm(item.id));
+    } else {
+      const hint = document.createElement('a');
+      hint.href = './login.html';
+      hint.textContent = 'Masuk untuk memberi rating';
+      hint.className = 'text-xs font-medium text-flip underline';
+      ratingArea.append(hint);
+    }
+    body.append(ratingArea);
+
     article.append(img, body);
     return article;
   }

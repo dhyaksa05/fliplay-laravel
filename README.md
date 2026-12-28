@@ -119,22 +119,26 @@ Akun `user` baru juga bisa dibuat lewat halaman **Daftar**. Akun baru selalu ber
 
 Base URL: `http://127.0.0.1:8000/api`. Endpoint dengan Auth "Ya" memerlukan header `Authorization: Bearer <token>`.
 
-| Method    | Endpoint                            | Auth  | Role          | Deskripsi                                                                         |
-| --------- | ----------------------------------- | ----- | ------------- | --------------------------------------------------------------------------------- |
-| POST      | `/auth/register`                    | Tidak | -             | Mendaftarkan akun baru (role otomatis `user`)                                     |
-| POST      | `/auth/login`                       | Tidak | -             | Login, mengembalikan token JWT                                                    |
-| GET       | `/auth/me`                          | Ya    | user, creator | Profil pengguna yang sedang login                                                 |
-| POST      | `/auth/logout`                      | Ya    | user, creator | Logout, token tidak berlaku lagi                                                  |
-| GET       | `/media`                            | Tidak | -             | Daftar konten. Query: `search`, `type` (anime, drama, manga, light novel), `page` |
-| GET       | `/media/{id}`                       | Tidak | -             | Detail satu konten                                                                |
-| GET       | `/users/{id}/collection`            | Ya    | user, creator | Melihat koleksi pengguna                                                          |
-| POST      | `/users/{id}/collection`            | Ya    | user, creator | Menambah konten ke koleksi                                                        |
-| DELETE    | `/users/{id}/collection/{media_id}` | Ya    | user, creator | Menghapus konten dari koleksi                                                     |
-| GET       | `/creator/media`                    | Ya    | creator       | Daftar konten untuk Creator Studio                                                |
-| POST      | `/creator/media`                    | Ya    | creator       | Menambah konten (mendukung upload `thumbnail`, multipart/form-data)               |
-| GET       | `/creator/media/{id}`               | Ya    | creator       | Detail konten                                                                     |
-| PUT/PATCH | `/creator/media/{id}`               | Ya    | creator       | Mengubah konten. Dengan file, kirim `POST` plus field `_method=PATCH`             |
-| DELETE    | `/creator/media/{id}`               | Ya    | creator       | Menghapus konten beserta file thumbnail                                           |
+| Method    | Endpoint                            | Auth  | Role          | Deskripsi                                                                          |
+| --------- | ----------------------------------- | ----- | ------------- | ---------------------------------------------------------------------------------- | --- |
+| POST      | `/auth/register`                    | Tidak | -             | Mendaftarkan akun baru (role otomatis `user`)                                      |
+| POST      | `/auth/login`                       | Tidak | -             | Login, mengembalikan token JWT                                                     |
+| GET       | `/auth/me`                          | Ya    | user, creator | Profil pengguna yang sedang login                                                  |
+| POST      | `/auth/logout`                      | Ya    | user, creator | Logout, token tidak berlaku lagi                                                   |
+| GET       | `/media`                            | Tidak | -             | Daftar konten. Query: `search`, `type` (anime, drama, manga, light novel), `page`  |
+| GET       | `/media/{id}`                       | Tidak | -             | Detail satu konten                                                                 |
+| GET       | `/users/{id}/collection`            | Ya    | user, creator | Melihat koleksi pengguna                                                           |
+| POST      | `/users/{id}/collection`            | Ya    | user, creator | Menambah konten ke koleksi                                                         |
+| DELETE    | `/users/{id}/collection/{media_id}` | Ya    | user, creator | Menghapus konten dari koleksi                                                      |
+| GET       | `/creator/media`                    | Ya    | creator       | Daftar konten untuk Creator Studio                                                 |
+| POST      | `/creator/media`                    | Ya    | creator       | Menambah konten (mendukung upload `thumbnail`, multipart/form-data)                |
+| GET       | `/creator/media/{id}`               | Ya    | creator       | Detail konten                                                                      |
+| PUT/PATCH | `/creator/media/{id}`               | Ya    | creator       | Mengubah konten. Dengan file, kirim `POST` plus field `_method=PATCH`              |
+| DELETE    | `/creator/media/{id}`               | Ya    | creator       | Menghapus konten beserta file thumbnail                                            |
+| GET       | `/ratings`                          | Ya    | user, creator | Daftar rating milik pengguna yang login (paginasi)                                 |
+| POST      | `/media/{id}/rating`                | Ya    | user, creator | Memberi rating 1-5. 201 jika berhasil, 409 jika sudah pernah, 422 jika tidak valid |
+| PUT       | `/media/{id}/rating`                | Ya    | user, creator | Mengubah rating milik sendiri. 404 jika belum pernah memberi rating                |
+| DELETE    | `/media/{id}/rating`                | Ya    | user, creator | Menghapus rating milik sendiri. 404 jika belum pernah memberi rating               |     |
 
 ### Kode Status
 
@@ -157,10 +161,24 @@ Import file `docs/FlipPlay-API.postman_collection.json`. Jalankan **Login Creato
 
 ## Pengembangan UAP (Development Challenge)
 
+Fitur baru: **Media Rating Management**. Pengguna yang login dapat memberi, melihat, mengubah, dan menghapus rating untuk konten FlipPlay.
+
 ### Fitur Baru
 
-_(diisi setelah UAP)_
+- Beri rating 1-5 (sangat buruk, buruk, cukup, baik, sangat baik) pada konten dari halaman katalog
+- Halaman **Rating Saya** untuk melihat daftar rating pribadi
+- Ubah dan hapus rating milik sendiri
+- Satu pengguna hanya bisa memberi satu rating per konten (duplikat ditolak dengan 409)
+- Nilai di luar 1-5 atau bukan bilangan bulat ditolak dengan 422
+- Identitas pengguna diambil dari token JWT, jadi pengguna hanya bisa mengakses rating miliknya sendiri
+
+### Cara Penggunaan Rating
+
+1. Login, lalu buka salah satu halaman katalog (Anime, Drama, Manga, atau Light Novel).
+2. Pada kartu konten, pilih nilai rating lalu klik **Kirim**.
+3. Buka menu **Rating Saya** untuk melihat semua rating yang pernah diberikan.
+4. Pilih nilai baru lalu klik **Ubah** untuk mengubah rating, atau klik **Hapus** untuk menghapusnya.
 
 ### Belum Selesai / Kendala
 
-_(diisi setelah UAP, tulis "tidak ada" jika semua selesai)_
+Tidak ada.

@@ -9,6 +9,7 @@
   const home = isHome ? '' : './index.html';
   const logoHref = isHome ? '#beranda' : './index.html';
   const onCreatorPage = window.location.pathname.endsWith('creator.html');
+  const onRatingsPage = window.location.pathname.endsWith('my-ratings.html');
 
   // Isi di bawah ini statis (tidak berisi data pengguna), jadi aman memakai innerHTML.
   placeholder.innerHTML = `
@@ -21,6 +22,9 @@
     <ul class="hidden items-center gap-4 text-sm font-medium sm:flex sm:gap-6">
       <li><a href="${home}#beranda" class="hover:text-play focus-visible:outline-2 focus-visible:outline-mint">Beranda</a></li>
       <li><a href="${home}#konten" class="hover:text-play focus-visible:outline-2 focus-visible:outline-mint">Konten</a></li>
+      <li id="ratings-menu" class="hidden">
+        <a href="./my-ratings.html" class="hover:text-play focus-visible:outline-2 focus-visible:outline-mint ${onRatingsPage ? 'font-bold text-play' : ''}">Rating Saya</a>
+      </li>
       <li id="creator-studio-menu" class="hidden">
         <a href="./creator.html" class="hover:text-play focus-visible:outline-2 focus-visible:outline-mint ${onCreatorPage ? 'font-bold text-play' : ''}">Creator Studio</a>
       </li>
@@ -44,6 +48,9 @@
     <ul class="flex flex-col gap-3 text-sm font-medium">
       <li><a href="${home}#beranda" class="block hover:text-play">Beranda</a></li>
       <li><a href="${home}#konten" class="block hover:text-play">Konten</a></li>
+      <li id="mobile-ratings-menu" class="hidden">
+        <a href="./my-ratings.html" class="block hover:text-play">Rating Saya</a>
+      </li>
       <li id="mobile-creator-menu" class="hidden">
         <a href="./creator.html" class="block hover:text-play">Creator Studio</a>
       </li>
@@ -116,6 +123,12 @@
       container.append(loginLink, registerLink);
     }
   }
+
+  // Menu Rating Saya untuk semua pengguna yang login (user maupun creator).
+  // Murni tampilan; proteksi aslinya ada di backend (auth:api).
+  ['ratings-menu', 'mobile-ratings-menu'].forEach((id) => {
+    document.getElementById(id).classList.toggle('hidden', !isLoggedIn());
+  });
 
   // Menu Creator Studio hanya untuk role creator.
   // Ini murni tampilan; proteksi aslinya ada di backend (role:creator).
